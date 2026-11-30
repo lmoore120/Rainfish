@@ -1,2 +1,6 @@
-opencv-python
-pytesseract
+# Python packages Rainfish needs. Install with:
+#     python -m pip install -r requirements.txt
+# Tkinter (for the window) comes with Python on Windows and macOS; on Linux
+# install it from your package manager (e.g. sudo apt install python3-tk).
+numpy>=1.24
+opencv-python>=4.8
