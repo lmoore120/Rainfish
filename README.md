@@ -65,7 +65,7 @@ standard** and a **scale bar** in shot.
 |---|---|---|---|
 | 1 | **Color standard** | Every frame is calibrated against it, so color can be compared across videos, lighting and cameras. | Rainfish uses 6 patches: white, light grey, mid grey, red, green and blue. Their known values are in `files/RGB_calib_val.csv`; if you use a different card, replace those values with your card's. Keep the card in the same plane as the animal and out of glare. It can be switched off on the Steps tab, but step 6 can't calibrate frames without it. |
 | 2 | **Scale bar** | Converts pixels to millimeters, so size and distance are real-world. | Any ruler or bar of known length; enter its length in Settings (default 11.5 mm). Rainfish looks for it automatically, or you can click its two ends (S). If there's no scale bar, the width of the color standard's squares is used instead. Can be switched off. |
-| 3 | **Label** | Identifies the animal in the results. | A printed card with the animal's ID, typed in once per video while landmarking (T). Can be switched off if your file names already identify each animal. (Rainfish currently flags IDs that don't start with ECKO, ECHP, APKO or APHP as an "unexpected format"; that's only a warning, and any ID can be used.) |
+| 3 | **Label** | Identifies the animal in the results. | A printed card with the animal's ID, typed in once per video while landmarking (T). Any labeling system works; the ID is whatever you type. Can be switched off if your file names already identify each animal. |
 | 4 | **The animal, side view** | Landmarks are placed around the animal's outline, and every frame is warped onto one common shape before color is sampled. | One animal per video, lying flat to the camera (a narrow tank helps), not touching the edges of the frame. Frames where it turns toward the camera can be skipped (X) while landmarking. |
 | 5 | **Even background** | The animal is found as the shape that differs from the background, and the background color is recorded beside every frame. | A lightbox works well. White or black; set which in Settings. If a round lightbox edge is in view, Rainfish detects it and ignores everything outside it. |
 
@@ -178,6 +178,90 @@ Choose **Create your own...** in the Animal list on the Steps tab:
 
 While landmarking, **G** drops this shape onto a frame, ready to move,
 flip, rotate and resize into place.
+
+## Landmarking (step 4)
+
+Pressing **Open** on step 4 opens the landmarking window, one frame at a
+time. The checklist on screen shows what each frame still needs. Rainfish
+saves as you go, so you can quit at any point and pick up where you left
+off.
+
+On each frame:
+
+1. **Type the label.** Press **T**, type the animal's ID, and press
+   **Enter**. You only need to do this on the first frame of each video;
+   the label carries over to the rest.
+2. **Mark the color standard.** Press **K** and click the centre of each
+   patch in this order: white, light grey, mid grey (the darkest of the
+   three greys), red, green, blue. Rainfish often finds the card by
+   itself; if it's in the same place as on the previous frame, press **J**
+   to reuse that position.
+3. **Mark the scale.** Press **S** and click the two ends of the scale bar.
+   If you use one square of the color standard as your scale, click the
+   two ends of one square. Rainfish often finds this by itself too.
+4. **Place the outline.** For the fish, Rainfish places all 43 landmarks
+   automatically when it can find the outline. Otherwise, click the
+   primary landmarks in order (7 for the fish; the prompt at the top
+   names each one), or start from a shape with **G** (the default shape)
+   or **P** (a previous frame's shape), then press **Space** to fill in
+   and space out the points in between.
+5. **Check and adjust.** Drag any point that's off the edge, then press
+   **Space** to snap the outline to the detected animal and re-space the
+   points. Use **M** to move the whole shape, **C** to clear it and place
+   the primary landmarks again, or **A** to place every point by hand.
+6. **Accept or skip.** Press **Enter** (or **N**) to accept and go to the
+   next frame. Press **X** to skip a frame you can't landmark properly:
+   the animal isn't side-on or is out of view, not all 6 colors are
+   visible, or glare covers the animal. Skipped frames are recorded as
+   unusable and left out of the color analysis.
+
+Press **Q** or **Esc** at any time to save and quit.
+
+### Keyboard shortcuts
+
+| Step | Key | What it does |
+|---|---|---|
+| 1. Label | **T** | Type the animal's ID; **Enter** to confirm, **Esc** to cancel, **Backspace** to correct |
+| 2. Color standard | **K** | Click the 6 patches in order: white, light grey, mid grey, red, green, blue |
+| | **J** | Reuse the previous frame's color standard position |
+| 3. Scale | **S** | Click the two ends of the scale bar (or of one color-standard square) |
+| 4. Place the outline | *click* | Place the primary landmarks, in the order the prompt names them |
+| | **Space** | Fill in the points between the primary landmarks |
+| | **G** | Use the default shape for this animal (see below for adjusting it) |
+| | **P** | Copy a previous frame's shape (see below for adjusting it) |
+| | **A** | Place every point by hand, in order (all 43 for the fish) |
+| 5. Check and adjust | *drag a point* | Move one point onto the edge |
+| | **Space** | Snap the outline to the detected animal and space the points evenly, keeping the ones you've moved |
+| | **E** | Turn on "Reset all": the next **Space** re-spaces every point, discarding moved ones |
+| | **M** | Drag the whole shape at once |
+| | **C** | Clear the primary landmarks and place them again |
+| | **U** | Undo the last action |
+| 6. Accept or skip | **Enter** or **N** | Accept this frame and go to the next one |
+| | **X** | Skip this frame and record it as unusable |
+| | **B** | Go back to the previous frame |
+| Any time | **Q** or **Esc** | Save and quit; everything accepted so far is kept |
+
+**Adjusting a shape from G or P** (the shape is shown as a preview until
+you press Enter):
+
+| Key | What it does |
+|---|---|
+| *drag* | Move the shape |
+| **Left / Right arrows** | Scroll through the previous frames' shapes (the default shape is first) |
+| **F** | Flip the shape, for an animal facing the other way |
+| **[** **]** or **,** **.** | Rotate the shape |
+| **+** **−** | Make the shape bigger or smaller |
+| **R** | Undo the moves, flips and turns |
+| **Enter** | Use the shape, then adjust single points as in step 5 |
+| **Esc** | Cancel and go back |
+
+**Moving around the frame:**
+
+| Key or mouse | What it does |
+|---|---|
+| *mouse wheel* or **+** **−** | Zoom in and out |
+| *right-drag* or **arrow keys** | Move around the frame |
+| **0** | Fit the whole frame in the window |
 
 ## Running the tests
 
