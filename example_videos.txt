@@ -1,2 +1,23 @@
-Open this link to access test videos
+Rainfish - example videos
+=========================
+
+Five example videos of killifish (Anablepsoides hartii), filmed with the
+setup described in the README's "Experimental setup" section: a lightbox,
+a color standard, a millimeter scale and an ID label in view.
+
+Use them to try Rainfish before filming your own animals, or to check that
+everything is installed and working.
+
+Download (Google Drive):
 https://drive.google.com/drive/folders/1X7jpOkLXA6LipNReIr0qypzBhzKc5Op8?usp=sharing
+
+How to use them:
+1. Download the videos from the link above.
+2. Open Rainfish (python files/rainfish_gui.py) and click New... to make a
+   project folder.
+3. Copy the videos into the project's "videos" folder.
+4. On the Steps tab, leave the Animal set to "Fish (killifish, 43 landmarks)"
+   and work through steps 1 to 7.
+
+Set "Frames per video" to at least 4 in Settings (10 is typical); the rates
+in step 7 need at least 4 frames from each video.
