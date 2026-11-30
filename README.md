@@ -45,6 +45,79 @@ killifish scheme is built in, and **Create your own...** lets you define
 the primary landmarks, the number of semilandmarks between them, and a
 default shape from one of your own frames.
 
+## Experimental setup
+
+Rainfish measures color from what the camera records, so how you film
+matters as much as the software. Each video should show **one animal**,
+filmed **from the side**, against an **even background**, with a **color
+standard** and a **scale bar** in shot.
+
+<p align="center">
+  <img src="docs/images/example_frame_labeled.jpg" alt="Example frame: a killifish in a narrow tank on a lightbox, with a color standard, millimeter scale and ID label in view" width="380">
+  <br>
+  <em>An example frame (killifish ECKO_o4b5), with each part of the setup labeled.
+  The unlabeled frame is <a href="docs/images/example_frame.jpg">here</a>.</em>
+</p>
+
+### What to have in every video
+
+| | What | Why it's needed | Notes |
+|---|---|---|---|
+| 1 | **Color standard** | Every frame is calibrated against it, so color can be compared across videos, lighting and cameras. | Rainfish uses 6 patches: white, light grey, mid grey, red, green and blue. Their known values are in `files/RGB_calib_val.csv`; if you use a different card, replace those values with your card's. Keep the card in the same plane as the animal and out of glare. It can be switched off on the Steps tab, but step 6 can't calibrate frames without it. |
+| 2 | **Scale bar** | Converts pixels to millimeters, so size and distance are real-world. | Any ruler or bar of known length; enter its length in Settings (default 11.5 mm). Rainfish looks for it automatically, or you can click its two ends (S). If there's no scale bar, the width of the color standard's squares is used instead. Can be switched off. |
+| 3 | **Label** | Identifies the animal in the results. | A printed card with the animal's ID, typed in once per video while landmarking (T). Can be switched off if your file names already identify each animal. (Rainfish currently flags IDs that don't start with ECKO, ECHP, APKO or APHP as an "unexpected format"; that's only a warning, and any ID can be used.) |
+| 4 | **The animal, side view** | Landmarks are placed around the animal's outline, and every frame is warped onto one common shape before color is sampled. | One animal per video, lying flat to the camera (a narrow tank helps), not touching the edges of the frame. Frames where it turns toward the camera can be skipped (X) while landmarking. |
+| 5 | **Even background** | The animal is found as the shape that differs from the background, and the background color is recorded beside every frame. | A lightbox works well. White or black; set which in Settings. If a round lightbox edge is in view, Rainfish detects it and ignores everything outside it. |
+
+### Camera and video
+
+- **File types:** `.mp4`, `.mov`, `.avi`, `.mkv`, `.m4v`, `.wmv`, `.mpg` and
+  `.mpeg`. Phone, GoPro and most lab cameras record in one of these.
+- **Phone videos (HEVC / H.265):** recent iPhones and some GoPros record in
+  HEVC, which OpenCV can decode slightly soft or color-shifted. Tick
+  **Decode frames with ffmpeg** under step 2 for these (it needs
+  [ffmpeg](https://ffmpeg.org) installed; on Windows, `winget install ffmpeg`).
+  To check a video, right-click it in Windows and choose
+  **Properties → Details**, or open it in VLC and choose
+  **Tools → Codec Information**.
+- **Keep the camera and lighting fixed** for the whole video. If your camera
+  allows it, **lock exposure, focus and white balance**: automatic
+  adjustments change the recorded color mid-video. The color standard
+  corrects for much of this, but not all.
+- **Length:** at least as long as the time window set in Settings (120 s by
+  default), plus the optional extra frame if you use one. Rates need at
+  least **4 frames per video**; 10 is typical.
+- **Recording time:** read from inside the file for `.mov` and `.mp4` from
+  phones and GoPros. For other formats Rainfish uses the file's modified
+  date and warns you, since that may be when the file was copied.
+- **Resolution:** anything where the animal spans a few hundred pixels or
+  more. Larger is better for landmarking and color sampling.
+
+## Animals Rainfish could work on
+
+Rainfish was developed and tested on **killifish**, which has the built-in
+43-landmark scheme and automatic landmark detection. For other animals you
+make a profile with **Create your own...** and place the primary landmarks
+yourself (or drop in your default shape with G and adjust it).
+
+It suits animals that **change color over seconds to hours**, have a
+**recognizable outline from the side**, and can be **filmed one at a time
+in a small arena**. For example:
+
+- **Other fish:** zebrafish, medaka, guppies, sticklebacks, cichlids,
+  gobies, flatfish (filmed from above, as they lie)
+- **Amphibians:** tree frogs and tadpoles
+- **Reptiles:** chameleons, anoles and other lizards
+- **Crustaceans:** shrimp, prawns and crabs, such as fiddler crabs, which
+  change color over the day
+- **Insects and spiders:** stick insects, some beetles, and crab spiders
+
+**Harder cases:** animals whose outline changes shape a lot as they move,
+such as octopus, cuttlefish and squid, don't map well onto a fixed set of
+landmarks, and very fast changes (well under a second) need frames closer
+together than Rainfish's usual spacing. Patterned or partly transparent
+animals work, but outlines may need more correction by hand.
+
 ## Installation
 
 Rainfish needs **Python 3.10 or newer** and, for steps 6 and 7, **R 4.x**.
@@ -66,6 +139,12 @@ Rainfish needs **Python 3.10 or newer** and, for steps 6 and 7, **R 4.x**.
    ```
 
    Steps 1 to 5 work without R.
+4. Optional: install [ffmpeg](https://ffmpeg.org) to decode phone videos
+   in HEVC / H.265 (see [Camera and video](#camera-and-video)). On Windows:
+
+   ```bash
+   winget install ffmpeg
+   ```
 
 ## Getting started
 
@@ -131,6 +210,7 @@ Linux, after every push.
 | `files/render_colormaps.py`, `files/frame_sheets.py` | Step 7: pictures of the results |
 | `files/profiles/` | Animal profiles (`killifish.json` is the built-in preset) |
 | `files/assets/` | Logos and icon |
+| `docs/images/` | The example frame used in this README (`docs/make_example_figure.py` labels it) |
 | `tests/` | Automated tests |
 
 ## Contributing and support
