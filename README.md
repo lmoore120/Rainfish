@@ -164,6 +164,23 @@ Everything is saved in the project folder: frames, landmarks, color data
 and results. Rainfish never edits its own R scripts. It writes configured
 copies into `<project>/_generated/` and runs those.
 
+### Example videos
+
+No videos of your own yet? Five example videos of killifish
+(*Anablepsoides hartii*), filmed with the setup shown in
+[Experimental setup](#experimental-setup), can be downloaded from
+**[this Google Drive folder](https://drive.google.com/drive/folders/1X7jpOkLXA6LipNReIr0qypzBhzKc5Op8?usp=sharing)**. The link and
+these instructions are also in [example_videos.txt](example_videos.txt).
+
+1. Download the videos.
+2. In Rainfish, click **New...** to make a project folder, and copy the
+   videos into its `videos` folder.
+3. Leave the Animal set to **Fish (killifish, 43 landmarks)** and work
+   through steps 1 to 7.
+
+They're a good way to try Rainfish, or to check that everything is
+installed and working, before filming your own animals.
+
 ### Your own animal
 
 Choose **Create your own...** in the Animal list on the Steps tab:
@@ -296,12 +313,27 @@ Linux, after every push.
 | `files/assets/` | Logos and icon |
 | `docs/images/` | The example frame used in this README (`docs/make_example_figure.py` labels it) |
 | `tests/` | Automated tests |
+| `example_videos.txt` | Link to five example killifish videos |
 
 ## Contributing and support
 
 Bug reports, questions and suggestions are welcome as
 [GitHub issues](../../issues). See [CONTRIBUTING.md](CONTRIBUTING.md) for
 how to report a problem, ask for help, or contribute changes.
+
+## About the name
+
+The name "Rainfish" is a local Trinidadian name for *Anablepsoides
+hartii*, or the jumping guabine, a killifish that lives in brackish and
+freshwater habitats in the Southern Caribbean and Northern South America.
+The author created this program to study color change in *A. hartii*,
+and dedicates the program to the continuous study of ecology, evolution,
+and our natural world.
+
+## Acknowledgements
+
+The author would like to recognize the work of Trinidadian scientists and
+naturalists, and thank Dr. Matthew Walsh for his guidance and support.
 
 ## Citing Rainfish
 
