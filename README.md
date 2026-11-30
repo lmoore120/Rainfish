@@ -45,6 +45,31 @@ killifish scheme is built in, and **Create your own...** lets you define
 the primary landmarks, the number of semilandmarks between them, and a
 default shape from one of your own frames.
 
+## Animals Rainfish could work on
+
+Rainfish was developed and tested on **killifish**, which has the built-in
+43-landmark scheme and automatic landmark detection. For other animals you
+make a profile with **Create your own...** and place the primary landmarks
+yourself (or drop in your default shape with G and adjust it).
+
+It suits animals that **change color over seconds to hours**, have a
+**recognizable outline from the side**, and can be **filmed one at a time
+in a small arena**. For example:
+
+- **Other fish:** zebrafish, medaka, guppies, sticklebacks, cichlids,
+  gobies, flatfish (filmed from above, as they lie)
+- **Amphibians:** tree frogs and tadpoles
+- **Reptiles:** chameleons, anoles and other lizards
+- **Crustaceans:** shrimp, prawns and crabs, such as fiddler crabs, which
+  change color over the day
+- **Insects and spiders:** stick insects, some beetles, and crab spiders
+
+**Harder cases:** animals whose outline changes shape a lot as they move,
+such as octopus, cuttlefish and squid, don't map well onto a fixed set of
+landmarks, and very fast changes (well under a second) need frames closer
+together than Rainfish's usual spacing. Patterned or partly transparent
+animals work, but outlines may need more correction by hand.
+
 ## Experimental setup
 
 Rainfish measures color from what the camera records, so how you film
@@ -93,30 +118,6 @@ standard** and a **scale bar** in shot.
 - **Resolution:** anything where the animal spans a few hundred pixels or
   more. Larger is better for landmarking and color sampling.
 
-## Animals Rainfish could work on
-
-Rainfish was developed and tested on **killifish**, which has the built-in
-43-landmark scheme and automatic landmark detection. For other animals you
-make a profile with **Create your own...** and place the primary landmarks
-yourself (or drop in your default shape with G and adjust it).
-
-It suits animals that **change color over seconds to hours**, have a
-**recognizable outline from the side**, and can be **filmed one at a time
-in a small arena**. For example:
-
-- **Other fish:** zebrafish, medaka, guppies, sticklebacks, cichlids,
-  gobies, flatfish (filmed from above, as they lie)
-- **Amphibians:** tree frogs and tadpoles
-- **Reptiles:** chameleons, anoles and other lizards
-- **Crustaceans:** shrimp, prawns and crabs, such as fiddler crabs, which
-  change color over the day
-- **Insects and spiders:** stick insects, some beetles, and crab spiders
-
-**Harder cases:** animals whose outline changes shape a lot as they move,
-such as octopus, cuttlefish and squid, don't map well onto a fixed set of
-landmarks, and very fast changes (well under a second) need frames closer
-together than Rainfish's usual spacing. Patterned or partly transparent
-animals work, but outlines may need more correction by hand.
 
 ## Installation
 
