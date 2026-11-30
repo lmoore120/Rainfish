@@ -327,14 +327,16 @@ how to report a problem, ask for help, or contribute changes.
 The name "Rainfish" is a local Trinidadian name for *Anablepsoides
 hartii*, or the jumping guabine, a killifish that lives in brackish and
 freshwater habitats in the Southern Caribbean and Northern South America.
-The author created this program to study color change in *A. hartii*,
-and dedicates the program to the continuous study of ecology, evolution,
-and our natural world.
+The author created this program to study color change in *A. hartii* and 
+would like to recognize the previous body of work on Trinidadian fish, 
+including contributions by Trinidadian scientists and naturalists.
 
 ## Acknowledgements
+The author would like to thank Dr. Matthew Walsh and Biology Department at 
+The University of Texas at Arlington for their guidance and support.
 
-The author would like to recognize the work of Trinidadian scientists and
-naturalists, and thank Dr. Matthew Walsh for his guidance and support.
+The author dedicates Rainfish to the continuous study of ecology, evolution,
+and our natural world.
 
 ## Citing Rainfish
 
