@@ -11,17 +11,35 @@
 
 Rainfish turns videos of an animal changing color into numbers: how fast it
 changed (the rate) and how far (the capacity). It takes you from raw videos
-to results in one window, checking each step before the next one unlocks:
+to results in one window, checking each step before the next one unlocks.
+
+**Most of the work is automatic.** On every frame, Rainfish finds by
+itself:
+
+- **the animal** and its outline, against the background
+- **the landmarks** around that outline (all 43 for the built-in killifish
+  scheme)
+- **the color standard**, located from the colors and layout of its patches
+- **the scale bar**, or, if there isn't one, the scale from the color
+  standard's squares
+- **the lightbox edge**, if one is in view, and the background color
+
+You type each video's **label** once, on its first frame, and Rainfish fills
+it in on all the others. Otherwise you only step in for minor adjustments:
+dragging a point that's slightly off, or clicking the color standard or
+scale bar on the occasional frame where they couldn't be found. For animals
+other than killifish, you place the primary landmarks yourself (or drop in
+your animal's default shape and adjust it), and Rainfish fills in the rest.
 
 1. **Videos**: put the videos in a project folder.
-2. **Extract frames**: pull sharp, evenly spaced frames from each video,
-   recording each frame's true time, plus an optional extra frame at a time
-   you choose (for example, the end of a trial).
+2. **Extract frames**: pull the sharpest frame at each of a set of evenly
+   spaced times in each video, recording each frame's true time, plus an
+   optional extra frame at a time you choose (for example, the end of a
+   trial).
 3. **Review**: look over each video's frames and drop or replace bad ones.
-4. **Landmark**: place landmarks around the animal's outline on each frame,
-   with automatic detection for the built-in killifish scheme, a default
-   shape to drag into place, and checks for the color standard, scale bar
-   and label (each can be switched off).
+4. **Landmark**: check each frame's automatically placed outline, color
+   standard and scale, adjust anything that's off, and accept it. The
+   color standard, scale bar and label can each be switched off.
 5. **Checks**: facing direction, landmark quality, color standard and scale.
 6. **Extract color**: warp every frame onto a common shape and sample color
    with [Colormesh](https://CRAN.R-project.org/package=Colormesh), calibrated
@@ -44,31 +62,6 @@ It works for any animal with a recognizable outline. The 43-landmark
 killifish scheme is built in, and **Create your own...** lets you define
 the primary landmarks, the number of semilandmarks between them, and a
 default shape from one of your own frames.
-
-## Animals Rainfish could work on
-
-Rainfish was developed and tested on **killifish**, which has the built-in
-43-landmark scheme and automatic landmark detection. For other animals you
-make a profile with **Create your own...** and place the primary landmarks
-yourself (or drop in your default shape with G and adjust it).
-
-It suits animals that **change color over seconds to hours**, have a
-**recognizable outline from the side**, and can be **filmed one at a time
-in a small arena**. For example:
-
-- **Other fish:** zebrafish, medaka, guppies, sticklebacks, cichlids,
-  gobies, flatfish (filmed from above, as they lie)
-- **Amphibians:** tree frogs and tadpoles
-- **Reptiles:** chameleons, anoles and other lizards
-- **Crustaceans:** shrimp, prawns and crabs, such as fiddler crabs, which
-  change color over the day
-- **Insects and spiders:** stick insects, some beetles, and crab spiders
-
-**Harder cases:** animals whose outline changes shape a lot as they move,
-such as octopus, cuttlefish and squid, don't map well onto a fixed set of
-landmarks, and very fast changes (well under a second) need frames closer
-together than Rainfish's usual spacing. Patterned or partly transparent
-animals work, but outlines may need more correction by hand.
 
 ## Experimental setup
 
@@ -118,6 +111,30 @@ standard** and a **scale bar** in shot.
 - **Resolution:** anything where the animal spans a few hundred pixels or
   more. Larger is better for landmarking and color sampling.
 
+## Animals Rainfish could work on
+
+Rainfish was developed and tested on **killifish**, which has the built-in
+43-landmark scheme and automatic landmark detection. For other animals you
+make a profile with **Create your own...** and place the primary landmarks
+yourself (or drop in your default shape with G and adjust it).
+
+It suits animals that **change color over seconds to hours**, have a
+**recognizable outline from the side**, and can be **filmed one at a time
+in a small arena**. For example:
+
+- **Other fish:** zebrafish, medaka, guppies, sticklebacks, cichlids,
+  gobies, flatfish (filmed from above, as they lie)
+- **Amphibians:** tree frogs and tadpoles
+- **Reptiles:** chameleons, anoles and other lizards
+- **Crustaceans:** shrimp, prawns and crabs, such as fiddler crabs, which
+  change color over the day
+- **Insects and spiders:** stick insects, some beetles, and crab spiders
+
+**Harder cases:** animals whose outline changes shape a lot as they move,
+such as octopus, cuttlefish and squid, don't map well onto a fixed set of
+landmarks, and very fast changes (well under a second) need frames closer
+together than Rainfish's usual spacing. Patterned or partly transparent
+animals work, but outlines may need more correction by hand.
 
 ## Installation
 
@@ -316,37 +333,58 @@ Linux, after every push.
 | `tests/` | Automated tests |
 | `example_videos.txt` | Link to five example killifish videos |
 
-## Contributing and support
+## About the project
+
+### Contributing and support
 
 Bug reports, questions and suggestions are welcome as
 [GitHub issues](../../issues). See [CONTRIBUTING.md](CONTRIBUTING.md) for
 how to report a problem, ask for help, or contribute changes.
 
-## About the name
+### About the name
 
 The name "Rainfish" is a local Trinidadian name for *Anablepsoides
 hartii*, or the jumping guabine, a killifish that lives in brackish and
 freshwater habitats in the Southern Caribbean and Northern South America.
-The author created this program to study color change in *A. hartii* and 
-would like to recognize the previous body of work on Trinidadian fish, 
-including contributions by Trinidadian scientists and naturalists.
-
-## Acknowledgements
-The author would like to thank Dr. Matthew Walsh and Biology Department at 
-The University of Texas at Arlington for their guidance and support.
-
-The author dedicates Rainfish to the continuous study of ecology, evolution,
+The author created this program to study color change in *A. hartii*,
+and dedicates the program to the continuous study of ecology, evolution,
 and our natural world.
 
-## Citing Rainfish
+### Acknowledgements
+
+The author would like to recognize the work of Trinidadian scientists and
+naturalists, and thank Dr. Matthew Walsh for his guidance and support.
+
+Rainfish's color workflow is adapted from the methods and code of Marcus
+Lee and Matthew Walsh's study of coloration plasticity in Trinidadian
+killifish. The color conversion in `CIE_conversion.R` is based on
+`CIEconverter.R` by Marcus Lee.
+
+- Lee, M., & Walsh, M. R. (2025). Non-parallel impacts of predators on the
+  evolution of coloration plasticity in Trinidadian killifish.
+  *Evolution*, 80(1), 216–229.
+  [https://doi.org/10.1093/evolut/qpaf218](https://doi.org/10.1093/evolut/qpaf218)
+- Lee, M., & Walsh, M. (2025). Data from: Non-parallel impacts of predators
+  on the evolution of colouration plasticity in Trinidadian killifish
+  [Dataset; code and data]. Dryad.
+  [https://doi.org/10.5061/dryad.2547d7x39](https://doi.org/10.5061/dryad.2547d7x39)
+
+Color sampling uses the
+[Colormesh](https://CRAN.R-project.org/package=Colormesh) R package.
+
+### AI usage statement
+
+Generative AI (Claude Opus 5.5, by Anthropic) was used during development
+to help write and revise code, automated tests and documentation,
+including this README. All of the ideas, design decisions and changes are
+the author's: the author conceived Rainfish and its workflow, directed
+every change, and reviewed and tested the results.
+
+### Citing Rainfish
 
 If you use Rainfish in your research, please cite it. A citation will be
 added here once the software paper is published.
 
-## License
+### License
 
 Rainfish is released under the [MIT License](LICENSE).
-
-The color conversion in `CIE_conversion.R` is based on `CIEconverter.R` by
-Marcus Lee. Color sampling uses the
-[Colormesh](https://CRAN.R-project.org/package=Colormesh) R package.
